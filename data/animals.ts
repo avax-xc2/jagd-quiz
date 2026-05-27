@@ -5,6 +5,7 @@ export type Animal = {
   name: string
   latinName?: string
   category: string
+  taxonomy: string[]
 
   grammar: {
     nominative: string
@@ -17,43 +18,31 @@ export type Animal = {
       female?: string
       juvenile?: string
     }
-
     kennzeichen?: string
-
     paarungszeit: string
     paarungszeitName: string
-
     tragzeit: {
       duration: string
       special?: string
     }
-
     setzzeit: {
       period: string
       young: string
     }
-
     saeugezeit: string
-
     geweihzyklus?: {
       wachstum?: string
       fegen?: string
       abwurf?: string
     }
-
     gehoern?: string
-
     nahrung: {
       type: string
       foods: string[]
     }
-
     beutegreifer: string[]
-
     schaeden: string[]
-
     verbreitung: string[]
-
     lebensraum?: string[]
   }
 }
@@ -64,6 +53,7 @@ export const animals: Animal[] = [
     name: "Reh",
     latinName: "Capreolus capreolus",
     category: "Schalenwild",
+    taxonomy: ["Paarhufer", "Wiederkäuer", "Reh"],
 
     grammar: {
       nominative: "das Reh",
@@ -75,61 +65,32 @@ export const animals: Animal[] = [
         male: "Böcke bis 23 kg",
         female: "Geissen bis 20 kg",
       },
-
       kennzeichen:
         "Sommerhaar rotbraun, Winterhaar graubraun. Spiegel beim Bock nierenförmig, bei der Geiss herzförmig mit Schürze.",
-
       paarungszeit: "Juli/August",
       paarungszeitName: "Blattzeit",
-
       tragzeit: {
         duration: "42 Wochen",
-        special:
-          "Keimruhe von August bis Dezember; effektive Tragzeit 24 Wochen",
+        special: "Keimruhe von August bis Dezember; effektive Tragzeit 24 Wochen",
       },
-
       setzzeit: {
         period: "Mai–Juni",
         young: "meist 2 Kitze",
       },
-
       saeugezeit: "5–6 Monate",
-
       geweihzyklus: {
         wachstum: "Dezember–April (ca. 100 Tage)",
         fegen: "März–Mai",
         abwurf: "Oktober–Dezember",
       },
-
       nahrung: {
         type: "Konzentratselektierer",
-        foods: [
-          "Kräuter",
-          "Knospen",
-          "Blätter",
-          "Blüten",
-          "Früchte",
-          "Eicheln",
-          "Bucheckern",
-        ],
+        foods: ["Kräuter", "Knospen", "Blätter", "Blüten", "Früchte", "Eicheln", "Bucheckern"],
       },
-
       beutegreifer: ["Fuchs", "Luchs", "Wolf"],
-
       schaeden: ["Verbissschäden", "Fegeschäden"],
-
-      verbreitung: [
-        "Ganze Schweiz",
-        "höchste Dichte im Mittelland",
-        "bis zur Waldgrenze",
-      ],
-
-      lebensraum: [
-        "strukturreiches Gelände",
-        "Waldränder",
-        "Grenzzonen zwischen Wald und Offenland",
-        "Waldlichtungen",
-      ],
+      verbreitung: ["Ganze Schweiz", "höchste Dichte im Mittelland", "bis zur Waldgrenze"],
+      lebensraum: ["strukturreiches Gelände", "Waldränder", "Grenzzonen zwischen Wald und Offenland", "Waldlichtungen"],
     },
   },
 
@@ -138,6 +99,7 @@ export const animals: Animal[] = [
     name: "Rothirsch",
     latinName: "Cervus elaphus",
     category: "Schalenwild",
+    taxonomy: ["Paarhufer", "Wiederkäuer", "Rothirsch"],
 
     grammar: {
       nominative: "der Rothirsch",
@@ -149,64 +111,29 @@ export const animals: Animal[] = [
         male: "Stiere bis 200 kg",
         female: "Kühe/Tiere bis 100 kg",
       },
-
       paarungszeit: "Mitte September–Mitte Oktober",
       paarungszeitName: "Brunft",
-
       tragzeit: {
         duration: "34 Wochen",
       },
-
       setzzeit: {
         period: "Mai/Juni",
         young: "meist 1 Kalb",
       },
-
       saeugezeit: "ca. 6 Monate",
-
       geweihzyklus: {
         wachstum: "Februar–Juli (ca. 120 Tage)",
         fegen: "Juli/August",
         abwurf: "Februar/März",
       },
-
       nahrung: {
         type: "Mischäser",
-        foods: [
-          "Gräser",
-          "Kräuter",
-          "Blätter",
-          "Knospen",
-          "grüne Triebe",
-          "Obst",
-          "Baumfrüchte",
-          "Getreide",
-          "Rinde",
-        ],
+        foods: ["Gräser", "Kräuter", "Blätter", "Knospen", "grüne Triebe", "Obst", "Baumfrüchte", "Getreide", "Rinde"],
       },
-
       beutegreifer: ["Wolf", "Luchs (nur schwache Tiere)"],
-
-      schaeden: [
-        "Verbissschäden",
-        "Fegeschäden",
-        "Schälschäden",
-      ],
-
-      verbreitung: [
-        "ganze Schweiz",
-        "vor allem Alpen und Voralpen",
-        "Jura",
-        "Mittelland",
-      ],
-
-      lebensraum: [
-        "ruhige Waldgebiete",
-        "Voralpen",
-        "Alpen",
-        "Waldwiesen",
-        "alpine Zonen im Sommer",
-      ],
+      schaeden: ["Verbissschäden", "Fegeschäden", "Schälschäden"],
+      verbreitung: ["ganze Schweiz", "vor allem Alpen und Voralpen", "Jura", "Mittelland"],
+      lebensraum: ["ruhige Waldgebiete", "Voralpen", "Alpen", "Waldwiesen", "alpine Zonen im Sommer"],
     },
   },
 
@@ -215,6 +142,7 @@ export const animals: Animal[] = [
     name: "Gams",
     latinName: "Rupicapra rupicapra",
     category: "Schalenwild",
+    taxonomy: ["Paarhufer", "Wiederkäuer", "Gams"],
 
     grammar: {
       nominative: "die Gams",
@@ -226,59 +154,26 @@ export const animals: Animal[] = [
         male: "Böcke bis 35 kg",
         female: "Geissen bis 25 kg",
       },
-
       paarungszeit: "November/Dezember",
       paarungszeitName: "Brunft",
-
       tragzeit: {
         duration: "26 Wochen",
       },
-
       setzzeit: {
         period: "Mitte Mai–Mitte Juni",
         young: "1 Kitz",
       },
-
       saeugezeit: "ca. 6 Monate",
-
       gehoern:
         "Beide Geschlechter tragen rund 25 cm lange hakig gekrümmte Hörner (Krucken). Bockhörner dicker und stärker gekrümmt.",
-
       nahrung: {
         type: "Mischäser",
-        foods: [
-          "Gräser",
-          "Kräuter",
-          "Triebe",
-          "Blätter",
-          "Laubgehölze",
-          "Zwergsträucher",
-          "Nadeln",
-          "Flechten",
-        ],
+        foods: ["Gräser", "Kräuter", "Triebe", "Blätter", "Laubgehölze", "Zwergsträucher", "Nadeln", "Flechten"],
       },
-
-      beutegreifer: [
-        "Luchs",
-        "Wolf",
-        "Steinadler (vor allem Jungtiere)",
-      ],
-
+      beutegreifer: ["Luchs", "Wolf", "Steinadler (vor allem Jungtiere)"],
       schaeden: ["Verbissschäden"],
-
-      verbreitung: [
-        "Alpen",
-        "Voralpen",
-        "Jura",
-        "kleine Kolonien im Mittelland",
-      ],
-
-      lebensraum: [
-        "steile Wälder",
-        "alpines Gelände",
-        "felsige Gebiete",
-        "Hochgebirge",
-      ],
+      verbreitung: ["Alpen", "Voralpen", "Jura", "kleine Kolonien im Mittelland"],
+      lebensraum: ["steile Wälder", "alpines Gelände", "felsige Gebiete", "Hochgebirge"],
     },
   },
 
@@ -287,6 +182,7 @@ export const animals: Animal[] = [
     name: "Steinbock",
     latinName: "Capra ibex",
     category: "Schalenwild",
+    taxonomy: ["Paarhufer", "Wiederkäuer", "Steinbock"],
 
     grammar: {
       nominative: "der Steinbock",
@@ -298,55 +194,26 @@ export const animals: Animal[] = [
         male: "Böcke bis 80 kg",
         female: "Geissen bis 35 kg",
       },
-
       paarungszeit: "Dezember/Januar",
       paarungszeitName: "Brunft",
-
       tragzeit: {
         duration: "24 Wochen (6 Monate)",
       },
-
       setzzeit: {
         period: "Juni",
         young: "1 Kitz",
       },
-
       saeugezeit: "4–6 Monate",
-
       gehoern:
         "Beide Geschlechter tragen Hörner. Böcke bis ca. 100 cm, Geissen bis ca. 30 cm.",
-
       nahrung: {
         type: "Raufutterfresser",
-        foods: [
-          "Gras",
-          "Kräuter",
-          "Flechten",
-          "Nadeln",
-        ],
+        foods: ["Gras", "Kräuter", "Flechten", "Nadeln"],
       },
-
-      beutegreifer: [
-        "Steinadler (vor allem Jungtiere)",
-        "selten Wolf",
-      ],
-
-      schaeden: [
-        "Trittschäden",
-        "Schlagschäden",
-        "Verbissschäden",
-      ],
-
-      verbreitung: [
-        "Alpengebiet zwischen 1600–3000 m ü. M.",
-        "kleine Kolonie im Jura (NE)",
-      ],
-
-      lebensraum: [
-        "Felsgebirge",
-        "Hochalpen",
-        "steiles alpines Gelände",
-      ],
+      beutegreifer: ["Steinadler (vor allem Jungtiere)", "selten Wolf"],
+      schaeden: ["Trittschäden", "Schlagschäden", "Verbissschäden"],
+      verbreitung: ["Alpengebiet zwischen 1600–3000 m ü. M.", "kleine Kolonie im Jura (NE)"],
+      lebensraum: ["Felsgebirge", "Hochalpen", "steiles alpines Gelände"],
     },
   },
 
@@ -355,6 +222,7 @@ export const animals: Animal[] = [
     name: "Wildschwein",
     latinName: "Sus scrofa",
     category: "Schalenwild",
+    taxonomy: ["Paarhufer", "Nichtwiederkäuer", "Wildschwein"],
 
     grammar: {
       nominative: "das Wildschwein",
@@ -365,61 +233,27 @@ export const animals: Animal[] = [
       gewicht: {
         male: "Keiler bis 150 kg",
         female: "Bachen bis 90 kg",
-        juvenile:
-          "Überläufer 30–80 kg, Frischlinge bis 40 kg",
+        juvenile: "Überläufer 30–80 kg, Frischlinge bis 40 kg",
       },
-
-      paarungszeit:
-        "Hauptrauschzeit November–Februar; ganzjährige Fortpflanzung möglich",
-
+      paarungszeit: "Hauptrauschzeit November–Februar; ganzjährige Fortpflanzung möglich",
       paarungszeitName: "Rauschzeit",
-
       tragzeit: {
         duration: "16–17 Wochen",
         special: "Kurzregel: 3 Monate, 3 Wochen, 3 Tage",
       },
-
       setzzeit: {
         period: "März–Juni",
         young: "4–8 Frischlinge",
       },
-
       saeugezeit: "3–4 Monate",
-
       nahrung: {
         type: "Allesfresser",
-        foods: [
-          "Wurzeln",
-          "Früchte",
-          "Eicheln",
-          "Bucheckern",
-          "Mais",
-          "Getreide",
-          "Würmer",
-          "Kleintiere",
-        ],
+        foods: ["Wurzeln", "Früchte", "Eicheln", "Bucheckern", "Mais", "Getreide", "Würmer", "Kleintiere"],
       },
-
       beutegreifer: ["Wolf"],
-
-      schaeden: [
-        "Wühlschäden",
-        "Frassschäden",
-      ],
-
-      verbreitung: [
-        "Mittelland",
-        "Jurabogen",
-        "Tessin",
-        "in den Alpen kaum Standwild",
-      ],
-
-      lebensraum: [
-        "Wälder",
-        "landwirtschaftliche Kulturen",
-        "Schilfgebiete",
-        "Auen",
-      ],
+      schaeden: ["Wühlschäden", "Frassschäden"],
+      verbreitung: ["Mittelland", "Jurabogen", "Tessin", "in den Alpen kaum Standwild"],
+      lebensraum: ["Wälder", "landwirtschaftliche Kulturen", "Schilfgebiete", "Auen"],
     },
   },
 ]

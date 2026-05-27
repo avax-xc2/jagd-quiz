@@ -25,31 +25,16 @@ const modes = [
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-stone-950 text-stone-100 p-6">
+    <main className="min-h-screen bg-stone-950 p-6 text-stone-100">
       <div className="mx-auto max-w-6xl">
         <section className="mb-10">
           <p className="mb-3 text-emerald-400">Jägerprüfung Schweiz</p>
           <h1 className="mb-4 text-5xl font-bold">Schalenwild trainieren</h1>
           <p className="max-w-2xl text-lg text-stone-400">
-            Wähle eine Tierart und einen Lernmodus. Trainiere Paarungszeit,
-            Tragzeit, Setzzeit, Äsung, Beutegreifer und typische Schäden.
+            Wähle eine Tierart und einen Lernmodus. Trainiere Systematik,
+            Gewicht, Paarungszeit, Tragzeit, Setzzeit, Säugezeit, Nahrung,
+            Beutegreifer, Schäden und Verbreitung.
           </p>
-        </section>
-
-        <section className="mb-12 rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-6">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="rounded-2xl bg-emerald-500/20 p-3">
-              <PawPrint className="text-emerald-400" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-semibold">Alle Schalenwildarten</h2>
-              <p className="text-stone-400">
-                Reh, Rothirsch, Gämse, Steinbock und Wildschwein gemischt.
-              </p>
-            </div>
-          </div>
-
-          <ModeLinks animalSlug="all" />
         </section>
 
         <section>
@@ -67,6 +52,10 @@ export default function HomePage() {
                   <p className="text-sm italic text-stone-500">
                     {animal.latinName}
                   </p>
+
+                  <p className="mt-3 text-sm text-stone-400">
+                    {animal.taxonomy.join(" → ")}
+                  </p>
                 </div>
 
                 <ModeLinks animalSlug={animal.slug} />
@@ -80,6 +69,23 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="mt-12 rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-6">
+          <div className="mb-5 flex items-center gap-3">
+            <div className="rounded-2xl bg-emerald-500/20 p-3">
+              <PawPrint className="text-emerald-400" />
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-semibold">Alle Schalenwildarten</h2>
+              <p className="text-stone-400">
+                Reh, Rothirsch, Gams, Steinbock und Wildschwein gemischt.
+              </p>
+            </div>
+          </div>
+
+          <ModeLinks animalSlug="all" />
         </section>
       </div>
     </main>
