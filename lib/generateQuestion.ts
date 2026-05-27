@@ -15,14 +15,18 @@ function shuffleArray<T>(array: T[]): T[] {
   return [...array].sort(() => Math.random() - 0.5)
 }
 
-function getAnimals(animalSlug: string): Animal[] {
-  if (animalSlug === "all") return animals
-  return animals.filter((animal) => animal.slug === animalSlug)
+function getAnimals(filter: string): Animal[] {
+  if (filter === "all") return animals
+
+  const byCategory = animals.filter((animal) => animal.category === filter)
+  if (byCategory.length > 0) return byCategory
+
+  return animals.filter((animal) => animal.slug === filter)
 }
 
 function makeOptions(correctAnswer: string, wrongAnswers: string[]) {
   const uniqueWrongAnswers = Array.from(new Set(wrongAnswers)).filter(
-    (answer) => answer !== correctAnswer
+    (answer) => answer !== correctAnswer && answer !== "-"
   )
 
   return shuffleArray([
@@ -31,141 +35,93 @@ function makeOptions(correctAnswer: string, wrongAnswers: string[]) {
   ])
 }
 
-function gewichtText(animal: Animal) {
-  return [
-    animal.facts.gewicht.male,
-    animal.facts.gewicht.female,
-    animal.facts.gewicht.juvenile,
-  ]
-    .filter(Boolean)
-    .join(" · ")
+function systematikText(animal: Animal) {
+  return animal.systematik.join(" → ")
 }
 
-function setzzeitText(animal: Animal) {
-  return `${animal.facts.setzzeit.period} · ${animal.facts.setzzeit.young}`
-}
-
-function nahrungText(animal: Animal) {
-  return `${animal.facts.nahrung.type}: ${animal.facts.nahrung.foods.join(", ")}`
-}
-
-function beutegreiferText(animal: Animal) {
-  return animal.facts.beutegreifer.join(", ")
-}
-
-function schaedenText(animal: Animal) {
-  return animal.facts.schaeden.join(", ")
-}
-
-function verbreitungText(animal: Animal) {
-  return animal.facts.verbreitung.join(", ")
-}
-
-function taxonomyText(animal: Animal) {
-  return animal.taxonomy.join(" → ")
-}
-
-export function generateQuestionDeck(animalSlug: string): Question[] {
-  const selectedAnimals = getAnimals(animalSlug)
+export function generateQuestionDeck(filter: string): Question[] {
+  const selectedAnimals = getAnimals(filter)
 
   const questions = selectedAnimals.flatMap((animal) => [
     {
-      id: `${animal.slug}-taxonomy`,
-      question: `Wie lautet die biologische Systematik ${animal.grammar.genitive}?`,
-      correctAnswer: taxonomyText(animal),
+      id: `${animal.slug}-systematik`,
+      question: `Wie lautet die biologische Systematik von ${animal.name}?`,
+      correctAnswer: systematikText(animal),
       options: makeOptions(
-        taxonomyText(animal),
-        animals.filter((a) => a.slug !== animal.slug).map(taxonomyText)
+        systematikText(animal),
+        animals.filter((a) => a.slug !== animal.slug).map(systematikText)
       ),
     },
     {
       id: `${animal.slug}-gewicht`,
-      question: `Welches Gewicht erreicht ${animal.grammar.nominative}?`,
-      correctAnswer: gewichtText(animal),
+      question: `Welches Gewicht erreicht ${animal.name}?`,
+      correctAnswer: animal.gewicht,
       options: makeOptions(
-        gewichtText(animal),
-        animals.filter((a) => a.slug !== animal.slug).map(gewichtText)
+        animal.gewicht,
+        animals.filter((a) => a.slug !== animal.slug).map((a) => a.gewicht)
       ),
     },
     {
       id: `${animal.slug}-paarungszeit`,
-      question: `Wann ist die Paarungszeit ${animal.grammar.genitive}?`,
-      correctAnswer: animal.facts.paarungszeit,
+      question: `Wann ist die Paarungszeit von ${animal.name}?`,
+      correctAnswer: animal.paarungszeit,
       options: makeOptions(
-        animal.facts.paarungszeit,
-        animals.filter((a) => a.slug !== animal.slug).map((a) => a.facts.paarungszeit)
-      ),
-    },
-    {
-      id: `${animal.slug}-paarungszeit-name`,
-      question: `Wie heisst die Paarungszeit ${animal.grammar.genitive}?`,
-      correctAnswer: animal.facts.paarungszeitName,
-      options: makeOptions(
-        animal.facts.paarungszeitName,
-        animals.filter((a) => a.slug !== animal.slug).map((a) => a.facts.paarungszeitName)
+        animal.paarungszeit,
+        animals.filter((a) => a.slug !== animal.slug).map((a) => a.paarungszeit)
       ),
     },
     {
       id: `${animal.slug}-tragzeit`,
-      question: `Wie lange ist die Tragzeit ${animal.grammar.genitive}?`,
-      correctAnswer: animal.facts.tragzeit.duration,
+      question: `Wie lange ist die Tragzeit von ${animal.name}?`,
+      correctAnswer: animal.tragzeit,
       options: makeOptions(
-        animal.facts.tragzeit.duration,
-        animals.filter((a) => a.slug !== animal.slug).map((a) => a.facts.tragzeit.duration)
+        animal.tragzeit,
+        animals.filter((a) => a.slug !== animal.slug).map((a) => a.tragzeit)
       ),
     },
     {
       id: `${animal.slug}-setzzeit`,
-      question: `Wann ist die Setzzeit/Wurfzeit ${animal.grammar.genitive}?`,
-      correctAnswer: setzzeitText(animal),
+      question: `Wann ist die Setzzeit/Wurfzeit von ${animal.name}?`,
+      correctAnswer: animal.setzzeit,
       options: makeOptions(
-        setzzeitText(animal),
-        animals.filter((a) => a.slug !== animal.slug).map(setzzeitText)
+        animal.setzzeit,
+        animals.filter((a) => a.slug !== animal.slug).map((a) => a.setzzeit)
       ),
     },
     {
       id: `${animal.slug}-saeugezeit`,
-      question: `Wie lange ist die Säugezeit ${animal.grammar.genitive}?`,
-      correctAnswer: animal.facts.saeugezeit,
+      question: `Wie lange ist die Säugezeit von ${animal.name}?`,
+      correctAnswer: animal.saeugezeit,
       options: makeOptions(
-        animal.facts.saeugezeit,
-        animals.filter((a) => a.slug !== animal.slug).map((a) => a.facts.saeugezeit)
+        animal.saeugezeit,
+        animals.filter((a) => a.slug !== animal.slug).map((a) => a.saeugezeit)
       ),
     },
     {
       id: `${animal.slug}-nahrung`,
-      question: `Welche Nahrung nimmt ${animal.grammar.nominative} auf?`,
-      correctAnswer: nahrungText(animal),
+      question: `Welche Nahrung nimmt ${animal.name} auf?`,
+      correctAnswer: animal.nahrung,
       options: makeOptions(
-        nahrungText(animal),
-        animals.filter((a) => a.slug !== animal.slug).map(nahrungText)
+        animal.nahrung,
+        animals.filter((a) => a.slug !== animal.slug).map((a) => a.nahrung)
       ),
     },
     {
       id: `${animal.slug}-beutegreifer`,
-      question: `Welche natürlichen Beutegreifer hat ${animal.grammar.nominative}?`,
-      correctAnswer: beutegreiferText(animal),
+      question: `Welche natürlichen Beutegreifer hat ${animal.name}?`,
+      correctAnswer: animal.beutegreifer,
       options: makeOptions(
-        beutegreiferText(animal),
-        animals.filter((a) => a.slug !== animal.slug).map(beutegreiferText)
-      ),
-    },
-    {
-      id: `${animal.slug}-schaeden`,
-      question: `Welche typischen Schäden verursacht ${animal.grammar.nominative}?`,
-      correctAnswer: schaedenText(animal),
-      options: makeOptions(
-        schaedenText(animal),
-        animals.filter((a) => a.slug !== animal.slug).map(schaedenText)
+        animal.beutegreifer,
+        animals.filter((a) => a.slug !== animal.slug).map((a) => a.beutegreifer)
       ),
     },
     {
       id: `${animal.slug}-verbreitung`,
-      question: `Wo liegt das Verbreitungsgebiet ${animal.grammar.genitive}?`,
-      correctAnswer: verbreitungText(animal),
+      question: `Wo liegt das Verbreitungsgebiet von ${animal.name}?`,
+      correctAnswer: animal.verbreitung,
       options: makeOptions(
-        verbreitungText(animal),
-        animals.filter((a) => a.slug !== animal.slug).map(verbreitungText)
+        animal.verbreitung,
+        animals.filter((a) => a.slug !== animal.slug).map((a) => a.verbreitung)
       ),
     },
   ])
